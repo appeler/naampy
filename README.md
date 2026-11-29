@@ -4,6 +4,7 @@
 [![CI](https://github.com/appeler/naampy/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/naampy/actions/workflows/ci.yml)
 [![Docs](https://github.com/appeler/naampy/actions/workflows/docs.yml/badge.svg)](https://appeler.github.io/naampy/)
 [![Python](https://img.shields.io/pypi/pyversions/naampy)](https://pypi.org/project/naampy/)
+[![Downloads](https://static.pepy.tech/badge/naampy)](https://pepy.tech/projects/naampy)
 
 Naampy estimates population-level patterns in Indian first names. It returns a
 calibrated score or an exact aggregate lookup, together with abstention status,
