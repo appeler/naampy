@@ -24,7 +24,7 @@ source-include = [
 [project]
 name = "naampy"
 version = "0.11.0"
-description = "Estimate population-level patterns in Indian first names"
+description = "Estimate gender patterns in Indian first names from electoral rolls, with calibrated scores for aggregate research"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "MIT"
@@ -40,9 +40,18 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Software Development :: Libraries :: Python Modules",
-  "Topic :: Utilities"
+  "Topic :: Utilities",
+  "Intended Audience :: Science/Research",
+  "Topic :: Sociology"
 ]
-keywords = ["first-names", "india", "name-patterns"]
+keywords = [
+    "first names",
+    "india",
+    "gender",
+    "electoral rolls",
+    "name analysis",
+    "demography",
+]
 dependencies = [
   "torch>=2.5.0",
   "numpy>=2.1.0",
@@ -75,7 +84,7 @@ docs = [
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
 ]
 training = [
-    "scikit-learn>=1.8",
+    "scikit-learn>=1.10.0",
     "scipy>=1.17",
 ]
 

@@ -121,8 +121,8 @@ def fit_logistic_challengers(
     for inverse_regularization_strength in inverse_regularization_strengths:
         fit_started = perf_counter()
         candidate = LogisticRegression(
-            C=inverse_regularization_strength,
-            solver="liblinear",
+            alpha=1.0 / inverse_regularization_strength,
+            solver="lbfgs",
             max_iter=maximum_iterations,
             tol=1e-5,
             random_state=model_seed,
@@ -433,12 +433,14 @@ def main() -> None:
                 "tfidf_normalization": "l2",
                 "classifier": "logistic_regression",
                 "penalty": "l2",
-                "solver": "liblinear",
+                "solver": "lbfgs",
                 "feature_count": len(selected_vectorizer.vocabulary_),
                 "numeric_array_bytes": coefficient_bytes,
             },
             "selected_minimum_training_name_support": selected_support_floor,
-            "selected_inverse_regularization_strength": (selected_classifier.C),
+            "selected_inverse_regularization_strength": (
+                1.0 / selected_classifier.alpha
+            ),
             "selection_metric": ("validation_record_weighted_expected_binary_log_loss"),
             "selection_history": selection_history,
             "candidate_artifact_status": "not_persisted_not_frozen",

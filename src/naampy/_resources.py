@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import TYPE_CHECKING, Protocol
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 MODEL_REPOSITORY = "gojiberries/naampy"
 MODEL_REVISION = "72d5ec16d3ede38e3627504a108b69ffd114c813"
@@ -27,6 +31,53 @@ def artifact_provenance(
     if os.environ.get(local_directory_environment_variable) is not None:
         return LOCAL_ARTIFACT_PROVENANCE, LOCAL_ARTIFACT_PROVENANCE
     return repository, revision
+
+
+class _BundleLoader[Bundle](Protocol):
+    def __call__(
+        self,
+        manifest_path: str | Path,
+        *,
+        artifact_resolver: Callable[[str], str | Path],
+        repository: str,
+        revision: str,
+    ) -> Bundle: ...
+
+
+def load_default_bundle[Bundle](
+    loader: _BundleLoader[Bundle],
+    *,
+    repository: str,
+    revision: str,
+    local_directory_environment_variable: str,
+    manifest_filename: str,
+    artifact_resolver: Callable[[str], Path],
+) -> Bundle:
+    """Load a configured artifact bundle with truthful provenance.
+
+    Args:
+        loader: Function that validates and loads the bundle from its manifest.
+        repository: Configured artifact repository.
+        revision: Configured immutable revision.
+        local_directory_environment_variable: Environment variable naming a
+            local directory that overrides the repository.
+        manifest_filename: The bundle's manifest file name.
+        artifact_resolver: Resolves a bundle file name to a local path.
+
+    Returns:
+        The loaded bundle.
+    """
+    repository, revision = artifact_provenance(
+        repository=repository,
+        revision=revision,
+        local_directory_environment_variable=local_directory_environment_variable,
+    )
+    return loader(
+        artifact_resolver(manifest_filename),
+        artifact_resolver=artifact_resolver,
+        repository=repository,
+        revision=revision,
+    )
 
 
 def resolve_artifact(
