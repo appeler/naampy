@@ -87,21 +87,15 @@ class NamePatternModelBundle:
 
 def load_default_model_bundle() -> NamePatternModelBundle:
     """Load the package's configured immutable model bundle."""
-    repository, revision = _resources.artifact_provenance(
+    return _resources.load_default_bundle(
+        load_model_bundle,
         repository=_resources.MODEL_REPOSITORY,
         revision=_resources.MODEL_REVISION,
         local_directory_environment_variable=(
             _resources.MODEL_DIRECTORY_ENVIRONMENT_VARIABLE
         ),
-    )
-    manifest_path = _resources.resolve_model_artifact(
-        _resources.MODEL_MANIFEST_FILENAME
-    )
-    return load_model_bundle(
-        manifest_path,
+        manifest_filename=_resources.MODEL_MANIFEST_FILENAME,
         artifact_resolver=_resources.resolve_model_artifact,
-        repository=repository,
-        revision=revision,
     )
 
 
