@@ -84,7 +84,7 @@ docs = [
     "py-canon @ git+https://github.com/gojiplus/py-canon@v1",
 ]
 training = [
-    "scikit-learn>=1.8",
+    "scikit-learn>=1.10.0",
     "scipy>=1.17",
 ]
 
