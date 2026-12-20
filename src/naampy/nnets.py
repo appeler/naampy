@@ -2,14 +2,8 @@
 
 from __future__ import annotations
 
-from contextlib import contextmanager
-from typing import TYPE_CHECKING
-
 import torch
 import torch.nn as nn
-
-if TYPE_CHECKING:
-    from collections.abc import Generator
 
 CHARACTER_TO_INDEX: dict[str, int] = {"<PAD>": 0}
 CHARACTER_TO_INDEX.update(
@@ -47,24 +41,6 @@ def pad_encoded_names(
             encoded_name, dtype=torch.long
         )
     return padded_names, name_lengths
-
-
-@contextmanager
-def _native_lstm_kernel() -> Generator[None]:
-    """Run an LSTM on torch's native CPU kernel instead of oneDNN.
-
-    torch 2.16 on Apple Silicon sends CPU LSTMs through oneDNN, which fails on
-    a batch of one with gradients off ("could not create a primitive"):
-    https://github.com/pytorch/pytorch/issues/210121. The native kernel is what
-    torch 2.15 used on these machines. torch.backends.mkldnn.flags() is avoided
-    because it also resets oneDNN's TF32 setting and warns on every call.
-    """
-    enabled = torch.backends.mkldnn.enabled
-    torch.backends.mkldnn.enabled = False
-    try:
-        yield
-    finally:
-        torch.backends.mkldnn.enabled = enabled
 
 
 class CharacterBiLSTM(nn.Module):
@@ -115,6 +91,14 @@ class CharacterBiLSTM(nn.Module):
         Returns:
             Raw logits with shape ``[B, output_dimension]``.
         """
+        # torch 2.16 on Apple Silicon runs CPU LSTMs through oneDNN, which
+        # fails on a batch of one with gradients off ("could not create a
+        # primitive"; https://github.com/pytorch/pytorch/issues/210121). Two
+        # copies of the row avoid that kernel without touching torch's
+        # process-wide backend flags, which other threads share.
+        if encoded_names.shape[0] == 1:
+            pair = self.forward(encoded_names.expand(2, -1), name_lengths.expand(2))
+            return pair[:1]
         embedded_names = self.embedding(encoded_names)
         packed_names = nn.utils.rnn.pack_padded_sequence(
             embedded_names,
@@ -122,8 +106,7 @@ class CharacterBiLSTM(nn.Module):
             batch_first=True,
             enforce_sorted=False,
         )
-        with _native_lstm_kernel():
-            _, (hidden_states, _) = self.lstm(packed_names)
+        _, (hidden_states, _) = self.lstm(packed_names)
         final_bidirectional_state = torch.cat(
             [hidden_states[-2], hidden_states[-1]], dim=1
         )
