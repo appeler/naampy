@@ -56,7 +56,7 @@ dependencies = [
   "torch>=2.5.0",
   "numpy>=2.1.0",
   "pandas>=2.2.3",
-  "huggingface-hub>=1.27.0",
+  "huggingface-hub>=2.7.0",
   "pyarrow>=18.0.0",
   "safetensors>=0.8.0",
 ]
@@ -64,11 +64,11 @@ license-files = ["LICENSE"]
 
 [dependency-groups]
 dev = [
-    "ruff>=0.14",
+    "ruff>=0.17.7",
     "pyright>=1.1.390",
     "pre-commit>=4",
     "pydoclint>=0.9.1",
-    "pandas-stubs>=2.0",
+    "pandas-stubs>=3.1.2.261202",
     { include-group = "test" },
 ]
 test = [
