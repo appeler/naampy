@@ -1,4 +1,4 @@
-# naampy
+# naampy: gender patterns in Indian first names, from electoral rolls
 
 [![PyPI](https://img.shields.io/pypi/v/naampy)](https://pypi.org/project/naampy/)
 [![CI](https://github.com/appeler/naampy/actions/workflows/ci.yml/badge.svg)](https://github.com/appeler/naampy/actions/workflows/ci.yml)
