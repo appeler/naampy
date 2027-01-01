@@ -160,9 +160,9 @@ their separate source terms and provenance.
 
 ## 🔗 Adjacent Repositories
 
-- [appeler/pranaam](https://github.com/appeler/pranaam) — pranaam: predict religion based on name
-- [appeler/instate](https://github.com/appeler/instate) — instate: predict the state of residence from last name using the indian electoral rolls
-- [appeler/outkast](https://github.com/appeler/outkast) — Using data from over 140M+ Indians from the SECC 2011, we map last names to caste \(SC, ST, Other\)
+- [appeler/instate](https://github.com/appeler/instate) — Estimate the Indian state and language composition associated with a surname, from electoral rolls
+- [appeler/pranaam](https://github.com/appeler/pranaam) — Calibrated probability that an English- or Hindi-script name follows patterns of Muslim names, for aggregate research
+- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
