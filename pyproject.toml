@@ -57,7 +57,7 @@ dependencies = [
   "numpy>=2.3.2",
   "pandas>=2.3.3",
   "huggingface-hub>=2.7.0",
-  "pyarrow>=22.0.0",
+  "pyarrow>=27.0.0",
   "safetensors>=0.8.0",
 ]
 license-files = ["LICENSE"]
