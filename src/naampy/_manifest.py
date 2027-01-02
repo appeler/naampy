@@ -1,8 +1,10 @@
 """Validation shared by the lookup-table and model manifests."""
 
 import hashlib
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def verify_sha256(path: Path, expected_digest: str) -> None:

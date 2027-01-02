@@ -26,7 +26,7 @@ name = "naampy"
 version = "0.11.0"
 description = "Estimate gender patterns in Indian first names from electoral rolls, with calibrated scores for aggregate research"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = "MIT"
 authors = [
   { name = "Gaurav Sood" },
@@ -36,8 +36,8 @@ authors = [
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Developers",
-  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Software Development :: Libraries :: Python Modules",
   "Topic :: Utilities",
@@ -53,11 +53,11 @@ keywords = [
     "demography",
 ]
 dependencies = [
-  "torch>=2.5.0",
-  "numpy>=2.1.0",
-  "pandas>=2.2.3",
+  "torch>=2.9.0",
+  "numpy>=2.3.2",
+  "pandas>=2.3.3",
   "huggingface-hub>=2.7.0",
-  "pyarrow>=18.0.0",
+  "pyarrow>=22.0.0",
   "safetensors>=0.8.0",
 ]
 license-files = ["LICENSE"]
@@ -98,7 +98,7 @@ Changelog = "https://github.com/appeler/naampy/blob/master/CHANGELOG.md"
 # Ruff configuration
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 exclude = [
     "docs",
     "src/naampy/data",

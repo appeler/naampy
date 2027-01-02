@@ -16,12 +16,15 @@ import csv
 import gzip
 import io
 import logging
-import re
 import tempfile
 import unicodedata
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pandas as pd
+
+if TYPE_CHECKING:
+    import re
 
 LOGGER = logging.getLogger(__name__)
 
