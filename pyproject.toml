@@ -7,7 +7,7 @@ module-name = "naampy"
 source-exclude = [".DS_Store", "Thumbs.db"]
 source-include = [
     "CHANGELOG.md",
-    "Citation.cff",
+    "CITATION.cff",
     "MODEL_CARD.md",
     "model_training/DATA.md",
     "model_training/__init__.py",
