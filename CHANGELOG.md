@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## [0.12.0] - 2027-01-02
+
+- Require Python 3.14 or later. Users of earlier Python versions can stay on 0.11.0.
+- Require torch 2.9, NumPy 2.3.2, pandas 2.3.3, huggingface-hub 2.8 and PyArrow 27 or later.
+
 ### Fixed
 
 - Scoring one name no longer fails on Apple Silicon with torch 2.16 ("could not
@@ -169,6 +174,7 @@ Versions prior to 0.5.0 predate this changelog; see the
 [commit history](https://github.com/appeler/naampy/commits/master) for
 details.
 
+[0.12.0]: https://github.com/appeler/naampy/issues/114
 [0.11.0]: https://github.com/appeler/naampy/pull/42
 [0.10.0]: https://github.com/appeler/naampy/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/appeler/naampy/compare/v0.6.0...v0.9.0
